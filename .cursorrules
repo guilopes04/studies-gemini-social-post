@@ -1,0 +1,10 @@
+# Assistant Rules
+
+- Nao criar endpoints web ou servidores HTTP
+- Nao adicionar dependencias desnecessarias
+- Preferir funcoes pequenas e composicao
+- Sempre atualizar schemas e prompts juntos
+- Sempre manter outputs raw e prompts salvos
+- Nunca imprimir segredos (ex: GEMINI_API_KEY)
+- Manter Node.js 20+
+- Usar Zod e tipagem forte
