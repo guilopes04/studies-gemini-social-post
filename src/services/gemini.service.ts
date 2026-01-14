@@ -260,8 +260,14 @@ function buildImagePromptFromSpec(spec: ImagePromptV1): string {
     spec.colorPalette.length > 0 ? `Color palette: ${spec.colorPalette.join(', ')}` : '';
   const props = spec.props.length > 0 ? `Props: ${spec.props.join(', ')}` : '';
   const textOnImage = `Text on image: ${spec.textOnImage}`;
-  const textOverlay = formatTextOverlay(spec.textOverlay);
-  const negative = spec.negativePrompt ? `Avoid: ${spec.negativePrompt}` : '';
+  const textPlacement = `Text placement guidance: ${spec.textPlacementGuidance}`;
+  const placementBox = `Text placement box (percent): x=${spec.textPlacement.box.x}, y=${spec.textPlacement.box.y}, width=${spec.textPlacement.box.width}, height=${spec.textPlacement.box.height}, align=${spec.textPlacement.alignment}, padding=${spec.textPlacement.paddingPercent}`;
+  const contrast = `Text contrast: ${spec.textContrast.textColor} on ${spec.textContrast.backgroundTone} background (${spec.textContrast.contrastReason})`;
+  const noTextTerms = 'text, letters, numbers, typography, logo, watermark, signature';
+  const negativePrompt = spec.negativePrompt
+    ? `${spec.negativePrompt}, ${noTextTerms}`
+    : noTextTerms;
+  const negative = `Avoid: ${negativePrompt}`;
 
   return [
     spec.prompt,
@@ -275,29 +281,14 @@ function buildImagePromptFromSpec(spec: ImagePromptV1): string {
     style,
     palette,
     textOnImage,
-    textOverlay,
+    placementBox,
+    textPlacement,
+    contrast,
     `Size: ${spec.imageSize}`,
     negative,
   ]
     .filter(Boolean)
     .join('\n');
-}
-
-function formatTextOverlay(overlay: ImagePromptV1['textOverlay']): string {
-  if (!overlay) {
-    return '';
-  }
-  if (typeof overlay === 'string') {
-    return `Text overlay: ${overlay}`;
-  }
-  const parts = [`Title: ${overlay.title}`];
-  if (overlay.subtitle) {
-    parts.push(`Subtitle: ${overlay.subtitle}`);
-  }
-  if (overlay.bullets.length > 0) {
-    parts.push(`Bullets: ${overlay.bullets.join(', ')}`);
-  }
-  return `Text overlay: ${parts.join(' | ')}`;
 }
 
 function extractImageFromResponse(

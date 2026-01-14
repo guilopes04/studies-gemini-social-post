@@ -46,6 +46,8 @@ cp .env.example .env
 - `idea.approved.json` ou `idea.rejected.json`
 - `copy.json`
 - `image.png`/`image.jpg` (quando disponivel)
+- `image.composed.png` (imagem com texto aplicado via sharp, quando disponivel)
+- `image.overlay.json` (detalhes de texto e posicionamento)
 - `image.fallback.json` (quando imagem indisponivel)
 - `post.ready.json`
 - `raw/idea.txt`, `raw/copy.txt`, `raw/image.txt`
@@ -75,7 +77,7 @@ Campos principais:
   - `disclaimers`, `topicsAllowed`, `topicsForbidden`
 - `competitors`: 3 exemplos ficticios
 - `assets`: logoDescription, imageStyleReferences, photoGuidelines
-- `instagram`: objectives, postingFrequency, contentPillars, pastPosts
+- `instagram`: objectives, postingFrequency, contentPillars, layoutPatterns, pastPosts
 - `seasonal`: relevantDates, campaigns
 - `dynamicPlaceholders`: campos dinamicos para uso futuro
 

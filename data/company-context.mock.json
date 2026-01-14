@@ -1,218 +1,233 @@
 {
   "company": {
-    "id": "finaniva",
-    "name": "Finaniva",
-    "legalName": "Finaniva Educacao Financeira Ltda",
-    "industry": "educacao financeira",
-    "description": "Plataforma de educacao financeira pratica para quem quer organizar a vida e tomar decisoes com mais clareza.",
-    "mission": "Simplificar o dinheiro para que pessoas comuns tomem decisoes melhores sem ansiedade.",
+    "id": "jayme",
+    "name": "Jayme Moda Masculina",
+    "legalName": "Jayme Moda Masculina LTDA",
+    "industry": "moda masculina",
+    "description": "Loja de moda masculina premium com foco em alfaiataria e casual sofisticado.",
+    "mission": "Elevar a confianca do homem moderno por meio de roupas bem construidas e estilo atemporal.",
     "values": [
-      "transparencia",
-      "responsabilidade",
-      "didatica",
-      "acessibilidade",
-      "consistencia"
+      "tradicao",
+      "elegancia",
+      "qualidade",
+      "atendimento",
+      "atemporalidade"
     ],
     "differentiators": [
-      "conteudo sem promessas milagrosas",
-      "metodologia passo a passo",
-      "linguagem humana e sem jargao",
-      "foco em habitos e planejamento"
+      "curadoria de pecas classicas",
+      "ajuste sob medida",
+      "consultoria de estilo",
+      "mix entre classico e contemporaneo"
     ]
   },
   "brand": {
     "voice": {
-      "tone": ["claro", "empatico", "objetivo"],
-      "personality": ["mentor", "pratico", "confiavel"],
-      "brandPersona": "Amigo organizado que explica sem julgamento"
+      "tone": ["sofisticado", "confiante", "didatico"],
+      "personality": ["mentor elegante", "curador", "confiavel"],
+      "brandPersona": "Consultor de estilo classico"
     },
     "doSay": [
-      "passo a passo",
-      "pequenas vitorias",
-      "planejamento realista",
-      "compare com voce mesmo"
+      "alfaiataria bem feita",
+      "elegancia atemporal",
+      "caimento perfeito",
+      "detalhes que elevam"
     ],
     "dontSay": [
-      "enriqueca rapido",
-      "garantia de resultado",
-      "segredo dos ricos",
-      "100% certo"
+      "moda barata",
+      "tendencia passageira",
+      "parecer rico rapido",
+      "status garantido"
     ],
     "bannedTerms": [
-      "ganho garantido",
-      "renda garantida",
-      "duplica seu dinheiro",
-      "sem risco"
+      "100% perfeito",
+      "garantido",
+      "milagre",
+      "resultado imediato"
     ],
     "styleGuide": {
-      "colors": ["#0F172A", "#22C55E", "#F8FAFC", "#334155"],
-      "fonts": ["Space Grotesk", "Source Sans 3"],
-      "imagery": "limpo, cotidiano, pessoas em situacoes reais, composicao simples, luz natural"
+      "colors": ["#111111", "#F5F1E8", "#A88B5A", "#1E293B"],
+      "fonts": ["Playfair Display", "Cormorant Garamond", "Work Sans"],
+      "imagery": "editorial fashion, tons neutros, luz natural suave, contraste controlado, molduras finas"
     },
-    "emojiPolicy": "usar com moderacao (0-2 por legenda), sem excesso",
-    "hashtagStrategy": "mix de hashtags amplas e de nicho, com foco em educacao financeira e habitos"
+    "emojiPolicy": "usar raramente (0-1 por legenda)",
+    "hashtagStrategy": "mix de moda masculina, alfaiataria e estilo classico"
   },
   "audience": {
     "personas": [
       {
-        "name": "Marina, a organizada iniciante",
-        "ageRange": "24-30",
-        "role": "analista de marketing",
-        "goals": ["criar reserva", "parar de viver no aperto"],
-        "painPoints": ["falta de metodo", "ansiedade com contas"],
-        "motivations": ["autonomia", "tranquilidade"]
+        "name": "Eduardo, executivo moderno",
+        "ageRange": "30-45",
+        "role": "gestor comercial",
+        "goals": ["se vestir melhor para reunioes", "ter guarda-roupa versatil"],
+        "painPoints": ["falta de tempo para escolher", "pecas sem caimento"],
+        "motivations": ["confianca", "imagem profissional"]
       },
       {
-        "name": "Renato, o replanejador",
-        "ageRange": "31-40",
-        "role": "empreendedor MEI",
-        "goals": ["estabilizar renda", "organizar fluxo de caixa"],
-        "painPoints": ["renda variavel", "gastos imprevisiveis"],
-        "motivations": ["previsibilidade", "controle"]
+        "name": "Rafa, noivo elegante",
+        "ageRange": "26-35",
+        "role": "engenheiro",
+        "goals": ["terno impecavel", "visual classico"],
+        "painPoints": ["medo de errar no dress code"],
+        "motivations": ["elegancia", "memoria especial"]
       },
       {
-        "name": "Luana, a cuidadora",
-        "ageRange": "35-45",
-        "role": "professora",
-        "goals": ["planejar estudos dos filhos", "reduzir dividas"],
-        "painPoints": ["culpa com gastos", "falta de tempo"],
-        "motivations": ["seguranca", "futuro"]
+        "name": "Lucas, jovem profissional",
+        "ageRange": "22-30",
+        "role": "analista",
+        "goals": ["parecer mais maduro", "aprender a combinar cores"],
+        "painPoints": ["guarda-roupa limitado", "duvida de combinacoes"],
+        "motivations": ["autoestima", "progresso"]
       }
     ],
     "pains": [
-      "falta de controle do dinheiro",
-      "medo de nao conseguir pagar contas",
-      "dificuldade de manter constancia"
+      "roupas sem caimento",
+      "dificuldade em combinar cores",
+      "falta de referencia de estilo"
     ],
     "desires": [
-      "estabilidade",
-      "clareza",
-      "liberdade para planejar"
+      "elegancia diaria",
+      "guardar-roupa funcional",
+      "presenca marcante"
     ],
     "objections": [
-      "ja tentei antes e falhei",
-      "nao tenho renda suficiente",
-      "educacao financeira e complicada"
+      "alfaiataria e cara",
+      "nao sei por onde comecar",
+      "medo de exagerar"
     ],
-    "languageLevel": "linguagem simples, sem jargao tecnico"
+    "languageLevel": "linguagem clara, elegante e objetiva"
   },
   "productsServices": [
     {
-      "name": "Metodo Finaniva 30 dias",
-      "description": "Curso introdutorio com aulas curtas e tarefas diarias.",
-      "features": ["aulas de 10-15 min", "planilha guia", "checklists"],
-      "benefits": ["criar habito de controle", "entender o basico"],
-      "pricingHints": "acessivel, entrada",
-      "promos": "desconto para primeira turma do mes"
+      "name": "Alfaiataria sob medida",
+      "description": "Ternos e camisas ajustados ao corpo com acabamento premium.",
+      "features": ["prova personalizada", "tecidos premium", "detalhes sob medida"],
+      "benefits": ["caimento impecavel", "visual sofisticado"],
+      "pricingHints": "premium",
+      "promos": "agenda de provas por horario"
     },
     {
-      "name": "Clube do Orcamento",
-      "description": "Assinatura mensal com lives e trilhas tematicas.",
-      "features": ["lives quinzenais", "grupo fechado", "desafios"],
-      "benefits": ["motivacao continua", "acompanhar progresso"],
-      "pricingHints": "assinatura mensal",
-      "promos": "teste gratis em campanhas sazonais"
+      "name": "Casual premium",
+      "description": "Camisas, polos e tricos com corte elegante para o dia a dia.",
+      "features": ["modelagem versatil", "tecidos confortaveis"],
+      "benefits": ["elegancia sem esforco", "versatilidade"],
+      "pricingHints": "medio-alto",
+      "promos": "kits combinados"
     },
     {
-      "name": "Mentoria 1:1",
-      "description": "Sessao individual para planejar objetivos e rotina.",
-      "features": ["diagnostico inicial", "plano personalizado"],
-      "benefits": ["direcionamento claro", "mais confianca"],
-      "pricingHints": "premium, vagas limitadas",
-      "promos": "lista de espera"
+      "name": "Consultoria de estilo",
+      "description": "Orientacao para montar combinacoes e definir o guarda-roupa.",
+      "features": ["analise de perfil", "sugestoes de combinacao"],
+      "benefits": ["mais seguranca", "compras assertivas"],
+      "pricingHints": "servico exclusivo",
+      "promos": "vagas limitadas"
     }
   ],
   "locations": {
-    "city": "Sao Paulo",
+    "city": "Sao Carlos",
     "state": "SP",
-    "serviceModes": ["online"],
-    "hours": "segunda a sexta, 9h-18h",
+    "serviceModes": ["presencial", "online"],
+    "hours": "segunda a sabado, 9h-19h",
     "coverage": "Brasil"
   },
   "contentRules": {
-    "compliance": "Nao oferecer consultoria financeira individual nem prometer retornos.",
+    "compliance": "Nao prometer resultados sociais garantidos. Evitar claims sobre status social.",
     "claims": {
-      "allowed": ["educacao", "organizacao", "habitos"],
-      "forbidden": ["retorno garantido", "rentabilidade certa"]
+      "allowed": ["elegancia", "caimento", "qualidade"],
+      "forbidden": ["status garantido", "sucesso imediato"]
     },
     "disclaimers": [
-      "Conteudo educativo, nao constitui recomendacao financeira.",
-      "Resultados variam conforme disciplina e contexto pessoal."
+      "As cores podem variar conforme a luz e tela.",
+      "O caimento pode variar conforme o biotipo."
     ],
     "topicsAllowed": [
-      "orcamento pessoal",
-      "metas financeiras",
-      "planejamento mensal",
-      "habitos de consumo"
+      "alfaiataria",
+      "dress code",
+      "combinacao de cores",
+      "cuidados com pecas"
     ],
     "topicsForbidden": [
-      "recomendacao de investimentos especificos",
-      "promessas de enriquecimento",
-      "conteudo politico-partidario"
+      "pirataria",
+      "ataques a concorrentes",
+      "promessas de ascensao social"
     ]
   },
   "competitors": [
     {
-      "name": "PlanDo",
-      "positioning": "foco em planilhas e controle diario",
-      "weaknesses": "pouca empatia na comunicacao"
+      "name": "AlfaHouse",
+      "positioning": "alfaiataria tradicional",
+      "weaknesses": "pouca modernidade"
     },
     {
-      "name": "GranaLeve",
-      "positioning": "conteudo divertido e viral",
-      "weaknesses": "baixa profundidade"
+      "name": "Classico77",
+      "positioning": "visual classico com foco em ternos",
+      "weaknesses": "baixo conteudo educativo"
     },
     {
-      "name": "EducaDin",
-      "positioning": "curso completo com certificacao",
-      "weaknesses": "preco alto"
+      "name": "LinhaNobre",
+      "positioning": "moda social acessivel",
+      "weaknesses": "qualidade inconsistente"
     }
   ],
   "assets": {
-    "logoDescription": "Logotipo tipografico com icone de seta suave apontando para cima.",
+    "logoDescription": "Monograma J em escudo minimalista.",
     "imageStyleReferences": [
-      "metaforas visuais simples",
-      "ilustracoes minimalistas com linhas finas",
-      "pessoas reais em situacoes cotidianas",
-      "objetos simbolicos (caixas, caminhos, blocos, setas)",
-      "cenarios urbanos leves e sem ostentacao"
+      "editorial fashion portraits",
+      "tratamento vintage ou monocromatico",
+      "moldura fina e discreta",
+      "tipografia serifada elegante",
+      "ambientes urbanos com arquitetura"
     ],
-    "photoGuidelines": "luz natural, pouco ruido, composicao limpa, sem fotos de luxo ostentacao"
+    "photoGuidelines": "postura confiante, luz natural, enquadramento limpo, sem ostentacao exagerada"
   },
   "instagram": {
-    "objectives": ["salvamentos", "compartilhamentos", "comentarios"],
-    "postingFrequency": "3x por semana",
+    "objectives": ["salvamentos", "compartilhamentos", "agendamentos"],
+    "postingFrequency": "4x por semana",
     "contentPillars": [
-      "educacao pratica",
-      "habitos e rotina",
-      "mitos e verdades",
-      "ferramentas simples"
+      "alfaiataria e caimento",
+      "educacao de estilo",
+      "inspiracao editorial",
+      "cuidado com pecas"
+    ],
+    "layoutPatterns": [
+      "moldura fina ao redor da imagem",
+      "overlay escuro sutil para reduzir brilho e aumentar contraste",
+      "bloco de texto natural no canto inferior esquerdo",
+      "logo discreto no canto inferior esquerdo",
+      "ano no canto inferior direito",
+      "mes no canto superior esquerdo",
+      "titulo serifado com alto contraste"
     ],
     "pastPosts": [
       {
-        "theme": "Checklist do mes",
-        "caption": "Checklist rapido para comecar o mes sem estresse."
+        "theme": "Comparativo de epocas",
+        "caption": "Como os homens de 1950 se preparavam para um grande dia."
       },
       {
-        "theme": "Erro comum",
-        "caption": "O erro que mais atrasa sua organizacao financeira."
+        "theme": "Educacao de cores",
+        "caption": "Voce sabe usar as cores a seu favor?"
+      },
+      {
+        "theme": "Mensagem de postura",
+        "caption": "O mundo trata melhor quem se veste bem."
       }
     ]
   },
   "seasonal": {
     "relevantDates": [
-      "Janeiro - organizacao do ano",
-      "Maio - semana do consumidor",
-      "Novembro - Black Friday"
+      "Dia dos Pais",
+      "casamentos",
+      "formaturas",
+      "fim de ano",
+      "inverno"
     ],
     "campaigns": [
-      "Desafio 7 dias de planejamento",
-      "Semana da reserva de emergencia"
+      "Semana da alfaiataria",
+      "Guia de combinacao de cores"
     ]
   },
   "dynamicPlaceholders": {
     "promoOfDay": "",
-    "webinarDate": "",
+    "eventDate": "",
     "limitedOffer": "",
     "communitySpotlight": ""
   }

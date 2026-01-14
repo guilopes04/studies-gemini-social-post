@@ -17,6 +17,7 @@ Gerar ideias, copy e imagem (imagem unica) para posts de Instagram usando contex
 - Tipagem forte com Zod + TypeScript
 - Prompts retornam JSON estrito
 - Sempre salvar `raw/` e `prompt/`
+- Manter `image.composed.png` e `image.overlay.json` quando gerado
 - Logs claros e objetivos
 
 ## Estrutura de pastas
@@ -49,6 +50,8 @@ Gerar ideias, copy e imagem (imagem unica) para posts de Instagram usando contex
 - `out/<timestamp>/raw/`: respostas brutas
 - `out/<timestamp>/prompt/`: prompts finais
 - `out/<timestamp>/run.json`: parametros, hashes e modelos
+- `out/<timestamp>/image.composed.png`: imagem com texto aplicado
+- `out/<timestamp>/image.overlay.json`: texto e posicionamento usados
 - `out/latest.json`: ponteiro para a ultima execucao
 
 ## Checklist antes de commitar

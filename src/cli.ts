@@ -9,6 +9,7 @@ import { ImageOutputV1Schema } from './schemas/image.v1.js';
 import { PostV1Schema } from './schemas/post.v1.js';
 import type { CopyV1 } from './schemas/copy.v1.js';
 import type { IdeaV1 } from './schemas/idea.v1.js';
+import { composeImageWithText } from './utils/image-compose.js';
 import { sha256 } from './utils/hash.js';
 import { SCHEMA_VERSIONS } from './versioning/index.js';
 
@@ -220,6 +221,17 @@ async function main(): Promise<void> {
   runRecord.hashes.copy = sha256(JSON.stringify(copyWithVersion));
 
   const imageOutput = await persistImageResult(imageResult, outputDir, outputDirRelative, companyContext);
+  const overlayOutput = await composeOverlayIfPossible({
+    imageOutput,
+    imagePrompt: imageResult.promptSpec,
+    idea: ideaResult.data,
+    outputDir,
+    outputDirRelative,
+  });
+
+  const imageOutputWithOverlay = overlayOutput
+    ? { ...imageOutput, composedPath: overlayOutput.composedPath, overlayPath: overlayOutput.overlayPath }
+    : imageOutput;
 
   const postReady = {
     platform: 'instagram',
@@ -227,7 +239,7 @@ async function main(): Promise<void> {
     schemaVersion: SCHEMA_VERSIONS.post,
     idea: ideaWithVersion,
     copy: copyWithVersion,
-    image: imageOutput,
+    image: imageOutputWithOverlay,
     metadata: {
       companyId: getCompanyId(companyContext),
       brandVoice: getBrandVoice(companyContext),
@@ -302,12 +314,12 @@ function renderIdea(idea: IdeaV1): void {
   console.log(`Acao desejada: ${idea.desiredAction}`);
   console.log(`Estrutura do post: ${idea.postStructure}`);
   console.log('Texto na imagem:');
-  console.log(`- Titulo: ${idea.textOverlay.title}`);
-  if (idea.textOverlay.subtitle) {
-    console.log(`- Subtitulo: ${idea.textOverlay.subtitle}`);
+  console.log(`- Headline: ${idea.textOverlay.headline}`);
+  if (idea.textOverlay.body) {
+    console.log(`- Body: ${idea.textOverlay.body}`);
   }
-  if (idea.textOverlay.bullets.length > 0) {
-    console.log(`- Bullets: ${idea.textOverlay.bullets.join(' | ')}`);
+  if (idea.textOverlay.footer) {
+    console.log(`- Footer: ${idea.textOverlay.footer}`);
   }
   console.log(`Sugestao de imagem: ${idea.imageSuggestion}`);
   console.log(`Paleta/Estilo: ${idea.paletteStyle}`);
@@ -541,6 +553,88 @@ async function writeLatestPointer(runRecord: RunRecord): Promise<void> {
     finishedAt: runRecord.finishedAt ?? null,
   };
   await writeJson(latestPath, latest);
+}
+
+async function composeOverlayIfPossible(params: {
+  imageOutput: ReturnType<typeof ImageOutputV1Schema.parse>;
+  imagePrompt: {
+    textPlacement: {
+      box: { x: number; y: number; width: number; height: number; unit: 'percent' };
+      alignment: 'left' | 'center' | 'right';
+      paddingPercent: number;
+      textColor: string;
+      fontFamily: string;
+    };
+    textContrast: {
+      textColor: string;
+      backgroundTone: 'light' | 'dark' | 'mixed';
+      contrastReason: string;
+    };
+    textPlacementGuidance: string;
+  };
+  idea: IdeaV1;
+  outputDir: string;
+  outputDirRelative: string;
+}): Promise<{ composedPath: string; overlayPath: string } | null> {
+  if (!params.imageOutput.path || params.imageOutput.generationMode !== 'binary') {
+    return null;
+  }
+
+  const overlay = params.idea.textOverlay;
+  if (!overlay?.headline) {
+    return null;
+  }
+
+  const inputPath = path.resolve(params.imageOutput.path);
+  const composedFileName = 'image.composed.png';
+  const composedPathAbs = path.join(params.outputDir, composedFileName);
+  const composedPathRel = toPosixPath(path.join(params.outputDirRelative, composedFileName));
+
+  let composeResult: Awaited<ReturnType<typeof composeImageWithText>> | null = null;
+
+  try {
+    const result = await composeImageWithText({
+      inputPath,
+      outputPath: composedPathAbs,
+      overlay: {
+        headline: overlay.headline,
+        body: overlay.body ?? null,
+        footer: overlay.footer ?? null,
+      },
+      placement: params.imagePrompt.textPlacement,
+    });
+    composeResult = result;
+
+    if (result.resolvedTextColor !== result.requestedTextColor) {
+      console.log(
+        `Ajuste de contraste: cor de texto ${result.requestedTextColor} -> ${result.resolvedTextColor} (ratio ${result.contrastRatio.toFixed(
+          2,
+        )})`,
+      );
+    }
+  } catch (error) {
+    await writeJson(path.join(params.outputDir, 'image.overlay.error.json'), {
+      message: error instanceof Error ? error.message : String(error),
+    });
+    return null;
+  }
+
+  if (!composeResult) {
+    return null;
+  }
+
+  const overlayFileName = 'image.overlay.json';
+  const overlayPathAbs = path.join(params.outputDir, overlayFileName);
+  const overlayPathRel = toPosixPath(path.join(params.outputDirRelative, overlayFileName));
+  await writeJson(overlayPathAbs, {
+    text: overlay,
+    placement: params.imagePrompt.textPlacement,
+    contrast: params.imagePrompt.textContrast,
+    guidance: params.imagePrompt.textPlacementGuidance,
+    resolved: composeResult,
+  });
+
+  return { composedPath: composedPathRel, overlayPath: overlayPathRel };
 }
 
 void main().catch((error) => {

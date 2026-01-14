@@ -10,9 +10,9 @@ export const IdeaV1Schema = z.object({
   desiredAction: z.string().min(1),
   postStructure: z.string().min(1),
   textOverlay: z.object({
-    title: z.string().min(1),
-    subtitle: z.string().min(1).nullable().default(null),
-    bullets: z.array(z.string()).max(4).default([]),
+    headline: z.string().min(1),
+    body: z.string().min(1).nullable().default(null),
+    footer: z.string().min(1).nullable().default(null),
   }),
   imageSuggestion: z.string().min(1),
   paletteStyle: z.string().min(1),

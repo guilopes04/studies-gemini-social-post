@@ -17,14 +17,6 @@ const TextOnImageSchema = z.preprocess((value) => {
   return value;
 }, z.enum(['none', 'minimal', 'yes']));
 
-const TextOverlayObjectSchema = z.object({
-  title: z.string().min(1),
-  subtitle: z.string().min(1).nullable().default(null),
-  bullets: z.array(z.string()).max(4).default([]),
-});
-
-const TextOverlaySchema = z.union([TextOverlayObjectSchema, z.string().min(1)]).nullable().default(null);
-
 export const ImagePromptV1Schema = z.object({
   prompt: z.string().min(1),
   subject: z.string().min(1),
@@ -38,7 +30,25 @@ export const ImagePromptV1Schema = z.object({
   styleNotes: z.array(z.string()).default([]),
   colorPalette: z.array(z.string()).default([]),
   textOnImage: TextOnImageSchema,
-  textOverlay: TextOverlaySchema,
+  textPlacement: z.object({
+    box: z.object({
+      x: z.number().min(0).max(100),
+      y: z.number().min(0).max(100),
+      width: z.number().min(5).max(100),
+      height: z.number().min(5).max(100),
+      unit: z.literal('percent'),
+    }),
+    alignment: z.enum(['left', 'center', 'right']).default('left'),
+    paddingPercent: z.number().min(0).max(20).default(6),
+    textColor: z.string().min(1).default('#0F172A'),
+    fontFamily: z.string().min(1).default('Arial'),
+  }),
+  textContrast: z.object({
+    textColor: z.string().min(1),
+    backgroundTone: z.enum(['light', 'dark', 'mixed']),
+    contrastReason: z.string().min(1),
+  }),
+  textPlacementGuidance: z.string().min(1),
   imageSize: z.string().min(1),
   complianceNotes: z.array(z.string()).default([]),
 });
@@ -48,6 +58,8 @@ export type ImagePromptV1 = z.infer<typeof ImagePromptV1Schema>;
 export const ImageOutputV1Schema = z.object({
   schemaVersion: z.literal('image.v1'),
   path: z.string().nullable(),
+  composedPath: z.string().nullable().optional(),
+  overlayPath: z.string().nullable().optional(),
   prompt: z.string().min(1),
   size: z.string().min(1),
   mimeType: z.string().min(1).nullable(),
